@@ -9,13 +9,18 @@ import { IntroScreen } from "./components/screens/IntroScreen";
 import { LetterScreen } from "./components/screens/LetterScreen";
 import { InvitationScreen } from "./components/screens/InvitationScreen";
 
-type Screen = "intro" | "inscribed" | "not-inscribed";
+type Screen = "intro" | "letter" | "thanks";
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState<Screen>("intro");
 
   const navigateTo = (screen: Screen) => {
     setCurrentScreen(screen);
+  };
+
+  const handleInscribe = () => {
+    window.open("https://forms.gle/c5MVLWQxhibxZDhp8", "_blank");
+    navigateTo("thanks");
   };
 
   return (
@@ -30,31 +35,30 @@ export default function App() {
             transition={{ duration: 0.5 }}
             className="h-full w-full"
           >
-            <IntroScreen onChoice={(choice) => navigateTo(choice === "inscribed" ? "inscribed" : "not-inscribed")} />
+            <IntroScreen onStart={() => navigateTo("letter")} />
           </motion.div>
         )}
 
-        {currentScreen === "inscribed" && (
+        {currentScreen === "letter" && (
           <motion.div
-            key="inscribed"
+            key="letter"
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -50 }}
             transition={{ duration: 0.5 }}
             className="h-full w-full overflow-auto bg-emaus-beige"
           >
-            <LetterScreen onBack={() => navigateTo("intro")} />
+            <LetterScreen onBack={() => navigateTo("intro")} onInscribe={handleInscribe} />
           </motion.div>
         )}
 
-        {currentScreen === "not-inscribed" && (
+        {currentScreen === "thanks" && (
           <motion.div
-            key="not-inscribed"
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -50 }}
+            key="thanks"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
-            className="h-full w-full overflow-auto bg-white"
+            className="h-full w-full bg-emaus-beige"
           >
             <InvitationScreen onBack={() => navigateTo("intro")} />
           </motion.div>

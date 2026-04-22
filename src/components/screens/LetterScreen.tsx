@@ -7,9 +7,10 @@ import { Butterfly } from "../Butterfly";
 
 interface LetterScreenProps {
   onBack: () => void;
+  onInscribe: () => void;
 }
 
-export function LetterScreen({ onBack }: LetterScreenProps) {
+export function LetterScreen({ onBack, onInscribe }: LetterScreenProps) {
   const [currentLetter, setCurrentLetter] = useState<Letter | null>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const [isDownloading, setIsDownloading] = useState(false);
@@ -46,7 +47,7 @@ export function LetterScreen({ onBack }: LetterScreenProps) {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col p-6 overflow-hidden sky-gradient">
+    <div className="relative min-h-screen flex flex-col p-6 pb-20 overflow-hidden sky-gradient overflow-y-auto">
       <div className="absolute top-[5%] left-1/2 -translate-x-1/2 w-[500px] h-[500px] aura z-0" />
       
       {/* Background Decor */}
@@ -62,10 +63,9 @@ export function LetterScreen({ onBack }: LetterScreenProps) {
         >
           <ChevronLeft className="w-6 h-6 text-emaus-text" />
         </button>
-        <span className="ml-2 font-serif italic text-emaus-gold-dark">Volver al inicio</span>
       </div>
 
-      <div className="flex-1 flex flex-col items-center justify-center z-10">
+      <div className="flex-1 flex flex-col items-center justify-center z-10 w-full max-w-lg mx-auto">
         <AnimatePresence mode="wait">
           {currentLetter && (
             <motion.div
@@ -73,65 +73,82 @@ export function LetterScreen({ onBack }: LetterScreenProps) {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: -20 }}
-              transition={{ duration: 0.6 }}
-              className="w-full max-w-md perspective-1000"
+              transition={{ duration: 0.8 }}
+              className="w-full"
             >
+              <div className="text-center mb-6">
+                <span className="font-serif italic text-emaus-text/60 text-lg">Cristo te habla...</span>
+              </div>
+
               {/* THE CARD */}
               <div
                 ref={cardRef}
-                className="bg-white rounded-[24px] p-10 shadow-2xl border border-emaus-gold/20 relative overflow-hidden spirit-card-shadow"
+                className="bg-white rounded-[32px] p-8 md:p-12 shadow-2xl border border-emaus-gold/20 relative overflow-hidden spirit-card-shadow mb-10"
               >
                 {/* Decorative Quotes */}
-                <div className="absolute top-5 left-8 font-serif text-[80px] text-emaus-gold opacity-20 pointer-events-none line-height-1">
+                <div className="absolute top-5 left-8 font-serif text-[80px] text-emaus-gold opacity-10 pointer-events-none line-height-1">
                   “
                 </div>
                 
-                <div className="mb-8 border-l-3 border-emaus-gold pl-5 min-h-[120px]">
-                  <p className="font-serif text-[19px] text-emaus-text leading-relaxed italic">
+                <div className="relative z-10 mb-10 border-l-2 border-emaus-gold/30 pl-6">
+                  <p className="font-serif text-[22px] md:text-[24px] text-emaus-text leading-relaxed italic font-medium">
                     {currentLetter.message}
                   </p>
                 </div>
 
-                <div className="bg-[#fdfaf5] p-5 rounded-xl border border-dashed border-emaus-gold">
-                  <p className="text-[11px] font-sans uppercase tracking-[1px] text-emaus-gold font-bold mb-2">
-                    Compromiso del día
+                <div className="bg-emaus-beige/30 p-6 rounded-2xl border border-dashed border-emaus-gold/40">
+                  <p className="text-[12px] font-sans uppercase tracking-[2px] text-emaus-gold font-bold mb-3">
+                    Mi Compromiso con Él
                   </p>
-                  <p className="font-sans font-medium text-[15px] text-emaus-text">
-                    {currentLetter.commitment}
+                  <p className="font-serif italic text-[18px] md:text-[20px] text-emaus-text font-semibold">
+                    “{currentLetter.commitment}”
                   </p>
                 </div>
 
-                <div className="mt-8 flex justify-between items-center text-[10px] text-stone-400 font-serif italic">
+                <div className="mt-10 flex justify-between items-center text-[11px] text-emaus-gold font-bold tracking-widest uppercase">
                   <span>Emaús Mujeres</span>
-                  <span className="text-emaus-gold font-bold border-l border-emaus-gold/20 pl-2">San Francisco de Asís</span>
+                  <span className="opacity-50">SFA</span>
                 </div>
               </div>
+
+              <div className="flex justify-center mb-16">
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={handleDownload}
+                  disabled={isDownloading}
+                  className="flex items-center gap-2 text-emaus-gold font-bold text-[13px] uppercase tracking-wider border-b border-emaus-gold pb-1 disabled:opacity-50"
+                >
+                  <Download className="w-4 h-4" />
+                  {isDownloading ? "Guardando..." : "Descargar carta"}
+                </motion.button>
+              </div>
+
+              {/* MOMENTO CLAVE */}
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.5, duration: 1 }}
+                className="text-center px-4 mb-16"
+              >
+                <div className="w-12 h-0.5 bg-emaus-gold/30 mx-auto mb-8" />
+                <h3 className="text-[32px] md:text-[40px] font-serif font-bold text-emaus-lilac leading-tight italic mb-12">
+                  "Ahora que has escuchado mi voz… ¿me permitirías usarte?"
+                </h3>
+
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={onInscribe}
+                  className="w-full bg-emaus-lilac text-white py-6 rounded-full font-bold text-[20px] shadow-[0_20px_40px_rgba(157,123,176,0.4)] transition-all uppercase tracking-widest"
+                >
+                  Inscribirme al retiro
+                </motion.button>
+              </motion.div>
             </motion.div>
           )}
         </AnimatePresence>
-
-        <div className="mt-10 flex flex-col sm:flex-row gap-4 w-full max-w-md">
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={getNewLetter}
-            className="flex-1 flex items-center justify-center gap-2 text-emaus-lilac font-semibold text-[13px] underline cursor-pointer"
-          >
-            <RefreshCw className="w-4 h-4" />
-            Recibir otra carta
-          </motion.button>
-
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={handleDownload}
-            disabled={isDownloading}
-            className="flex-1 flex items-center justify-center gap-2 bg-emaus-gold text-white py-2 px-4 rounded-lg font-bold text-[12px] shadow-sm disabled:opacity-50"
-          >
-            <Download className="w-4 h-4" />
-            {isDownloading ? "Guardando..." : "Descargar PNG"}
-          </motion.button>
-        </div>
       </div>
     </div>
   );

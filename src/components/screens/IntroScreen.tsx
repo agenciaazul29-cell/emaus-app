@@ -3,10 +3,10 @@ import { Heart } from "lucide-react";
 import { Butterfly } from "../Butterfly";
 
 interface IntroScreenProps {
-  onChoice: (choice: "inscribed" | "not-inscribed") => void;
+  onStart: () => void;
 }
 
-export function IntroScreen({ onChoice }: IntroScreenProps) {
+export function IntroScreen({ onStart }: IntroScreenProps) {
   return (
     <div className="relative min-h-screen flex flex-col items-center justify-center p-6 text-center overflow-hidden sky-gradient">
       <div className="absolute top-[10%] left-1/2 -translate-x-1/2 w-[600px] h-[600px] aura z-0" />
@@ -16,8 +16,6 @@ export function IntroScreen({ onChoice }: IntroScreenProps) {
       <Butterfly color="gold" initialX={300} initialY={700} />
       <Butterfly color="lila" initialX={100} initialY={800} />
       <Butterfly color="gold" initialX={250} initialY={500} />
-      <Butterfly color="lila" initialX={70} initialY={400} />
-      <Butterfly color="gold" initialX={350} initialY={200} />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -27,59 +25,38 @@ export function IntroScreen({ onChoice }: IntroScreenProps) {
       >
         <div className="absolute top-3 left-1/2 -translate-x-1/2 w-15 h-1 bg-stone-200 rounded-full" />
         
-        <div className="px-6 pt-10 pb-5 text-center flex flex-col items-center">
-          <div className="font-serif text-sm tracking-[2px] uppercase text-emaus-gold mb-2">
+        <div className="px-8 pt-20 pb-10 text-center flex flex-col items-center flex-1 justify-center">
+          <div className="font-serif text-sm tracking-[3px] uppercase text-emaus-gold mb-10">
             Emaús Mujeres
           </div>
           
-          {/* Animated Hug Image - User Provided @nuevotiempoperu */}
           <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 1.5, ease: "easeOut" }}
-            className="w-40 h-48 md:w-48 md:h-56 overflow-hidden rounded-2xl border-4 border-emaus-gold/30 shadow-lg mb-6 relative"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2 }}
+            className="flex flex-col gap-10"
           >
-            <img 
-              src="https://i.pinimg.com/736x/8d/c7/2b/8dc72bc35a947c9276d498642057d341.jpg" 
-              alt="Jesús abrazando a una mujer - Soy Amada" 
-              className="w-full h-full object-contain"
-              referrerPolicy="no-referrer"
-            />
-            <motion.div
-              animate={{ opacity: [0, 0.5, 0] }}
-              transition={{ duration: 3, repeat: Infinity }}
-              className="absolute inset-0 bg-white/10"
-            />
+            <div className="font-serif text-[42px] leading-tight italic text-emaus-lilac px-2 font-bold mb-4">
+              “Cómo no amar al que dio la vida por mi”
+            </div>
+            
+            <div className="text-2xl opacity-90 leading-relaxed px-5 text-emaus-text italic font-serif">
+              "Hoy quiero hablar a tu corazón…"
+            </div>
           </motion.div>
-
-          <div className="font-serif text-[28px] leading-tight italic text-emaus-lilac px-2 mb-5">
-            “Cómo no amar al que dio la vida por mi”
-          </div>
-          <div className="text-sm opacity-80 leading-relaxed px-5 text-emaus-text italic">
-            Siente su abrazo hoy, hija mía. Él te ha llamado por tu nombre para ser luz en medio del mundo.
-          </div>
         </div>
 
-        <div className="px-6 flex-1 flex flex-col justify-end pb-12 gap-4">
+        <div className="px-8 flex-1 flex flex-col justify-end pb-16 gap-6">
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            onClick={() => onChoice("inscribed")}
-            className="w-full py-4.5 rounded-full bg-emaus-lilac text-white font-semibold text-[15px] shadow-[0_10px_20px_rgba(157,123,176,0.3)] transition-transform"
+            onClick={onStart}
+            className="w-full py-5 rounded-full bg-emaus-lilac text-white font-bold text-[18px] shadow-[0_15px_30px_rgba(157,123,176,0.3)] transition-all uppercase tracking-wider"
           >
-            Ya me he inscrito para servir
-          </motion.button>
-
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => onChoice("not-inscribed")}
-            className="w-full py-4.5 rounded-full bg-white border border-emaus-lilac text-emaus-lilac font-semibold text-[15px] transition-transform"
-          >
-            Aún no me he inscrito
+            Quiero escuchar a Jesús
           </motion.button>
           
-          <div className="text-center mt-2.5 text-[11px] color-emaus-gold font-bold tracking-[1px] uppercase text-emaus-gold">
+          <div className="text-center mt-2.5 text-[11px] text-emaus-gold font-bold tracking-[1.5px] uppercase">
             San Francisco de Asís
           </div>
         </div>
